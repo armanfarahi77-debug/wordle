@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>☁️ Salesforce Wordle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- AUTH SCREEN -->
+    <div id="auth-screen">
+        <div class="cloud-trinkets" aria-hidden="true">
+            <span class="trinket t1">☁️</span>
+            <span class="trinket t2">☁️</span>
+            <span class="trinket t3">☁️</span>
+        </div>
+        <div class="brand-lockup">
+            <span class="astro">☁️</span>
+            <h1>Salesforce Wordle</h1>
+        </div>
+        <p class="tagline">Guess today's Trailblazer word.</p>
+        <p id="auth-error" class="error"></p>
+
+        <form id="login-form" class="auth-form">
+            <h2>Log In</h2>
+            <input type="email" id="login-email" placeholder="Email" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button type="submit">Log In</button>
+            <p>No account? <a href="#" id="show-signup">Sign up</a></p>
+        </form>
+
+        <form id="signup-form" class="auth-form hidden">
+            <h2>Sign Up</h2>
+            <input type="text" id="signup-name" placeholder="Display name" required>
+            <input type="email" id="signup-email" placeholder="Email" required>
+            <input type="password" id="signup-password" placeholder="Password (6+ characters)" required>
+            <button type="submit">Sign Up</button>
+            <p>Already have an account? <a href="#" id="show-login">Log in</a></p>
+        </form>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="app-screen" class="hidden">
+        <header>
+            <div class="brand-lockup">
+                <span class="astro">☁️</span>
+                <h1>Salesforce Wordle</h1>
+            </div>
+            <div class="header-right">
+                <span>Hi, <span id="welcome-name"></span> <span id="welcome-rank" class="rank-badge rank-badge-clickable"></span></span>
+                <button id="logout-btn">Log Out</button>
+            </div>
+        </header>
+
+        <!-- RANK MODAL -->
+        <div id="rank-modal" class="modal-overlay hidden">
+            <div class="modal">
+                <button id="rank-modal-close" class="modal-close">&times;</button>
+                <h2>🎖️ Trailblazer Ranks</h2>
+                <ol id="rank-list"></ol>
+            </div>
+        </div>
+
+        <nav class="nav-bar">
+            <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+            <button class="nav-btn" data-view="wordle">Wordle</button>
+            <button class="nav-btn" data-view="friends">Friends</button>
+        </nav>
+
+        <!-- DASHBOARD -->
+        <section id="view-dashboard" class="view active">
+            <div class="card card-accent-blue">
+                <h2>🧭 Your Trailblazer Stats</h2>
+                <p><strong id="profile-name"></strong> <span id="profile-rank" class="rank-badge rank-badge-clickable"></span></p>
+                <p>Current streak: <span id="profile-streak">0</span> 🔥</p>
+                <p>Best streak: <span id="profile-best-streak">0</span></p>
+                <p>Total wins: <span id="profile-wins">0</span> 🏆</p>
+                <p>Games played: <span id="profile-played">0</span></p>
+                <p>Average guesses: <span id="profile-avg-guesses">–</span></p>
+            </div>
+
+            <div class="card card-accent-orange">
+                <h2>💡 Daily Salesforce Fact</h2>
+                <p id="daily-fact"></p>
+            </div>
+
+            <div class="card card-accent-teal">
+                <h2>🔤 Acronym of the Day</h2>
+                <p id="daily-acronym"></p>
+            </div>
+
+            <div class="card card-accent-blue">
+                <h2>🏆 Leaderboard</h2>
+                <ol id="leaderboard-list"></ol>
+            </div>
+        </section>
+
+        <!-- WORDLE -->
+        <section id="view-wordle" class="view">
+            <p id="message"></p>
+            <div class="game-board">
+                <div class="row" id="row0">
+                    <div class="tile" id="tile0"></div>
+                    <div class="tile" id="tile1"></div>
+                    <div class="tile" id="tile2"></div>
+                    <div class="tile" id="tile3"></div>
+                    <div class="tile" id="tile4"></div>
+                </div>
+                <div class="row" id="row1">
+                    <div class="tile" id="tile5"></div>
+                    <div class="tile" id="tile6"></div>
+                    <div class="tile" id="tile7"></div>
+                    <div class="tile" id="tile8"></div>
+                    <div class="tile" id="tile9"></div>
+                </div>
+                <div class="row" id="row2">
+                    <div class="tile" id="tile10"></div>
+                    <div class="tile" id="tile11"></div>
+                    <div class="tile" id="tile12"></div>
+                    <div class="tile" id="tile13"></div>
+                    <div class="tile" id="tile14"></div>
+                </div>
+                <div class="row" id="row3">
+                    <div class="tile" id="tile15"></div>
+                    <div class="tile" id="tile16"></div>
+                    <div class="tile" id="tile17"></div>
+                    <div class="tile" id="tile18"></div>
+                    <div class="tile" id="tile19"></div>
+                </div>
+                <div class="row" id="row4">
+                    <div class="tile" id="tile20"></div>
+                    <div class="tile" id="tile21"></div>
+                    <div class="tile" id="tile22"></div>
+                    <div class="tile" id="tile23"></div>
+                    <div class="tile" id="tile24"></div>
+                </div>
+                <div class="row" id="row5">
+                    <div class="tile" id="tile25"></div>
+                    <div class="tile" id="tile26"></div>
+                    <div class="tile" id="tile27"></div>
+                    <div class="tile" id="tile28"></div>
+                    <div class="tile" id="tile29"></div>
+                </div>
+            </div>
+
+            <div class="keyboard">
+                <div class="keyboard-row">
+                    <button class="key">Q</button>
+                    <button class="key">W</button>
+                    <button class="key">E</button>
+                    <button class="key">R</button>
+                    <button class="key">T</button>
+                    <button class="key">Y</button>
+                    <button class="key">U</button>
+                    <button class="key">I</button>
+                    <button class="key">O</button>
+                    <button class="key">P</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key">A</button>
+                    <button class="key">S</button>
+                    <button class="key">D</button>
+                    <button class="key">F</button>
+                    <button class="key">G</button>
+                    <button class="key">H</button>
+                    <button class="key">J</button>
+                    <button class="key">K</button>
+                    <button class="key">L</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key key-wide">ENTER</button>
+                    <button class="key">Z</button>
+                    <button class="key">X</button>
+                    <button class="key">C</button>
+                    <button class="key">V</button>
+                    <button class="key">B</button>
+                    <button class="key">N</button>
+                    <button class="key">M</button>
+                    <button class="key key-wide">⌫</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRIENDS -->
+        <section id="view-friends" class="view">
+            <div class="card card-accent-blue">
+                <h2>➕ Add a Friend</h2>
+                <input type="email" id="friend-email-input" placeholder="Friend's email">
+                <button id="add-friend-btn">Add</button>
+                <p id="friend-status"></p>
+            </div>
+            <div class="card card-accent-teal">
+                <h2>👥 Your Friends</h2>
+                <ul id="friends-list"></ul>
+            </div>
+            <div class="card card-accent-orange">
+                <h2>🏆 Friends Leaderboard</h2>
+                <ol id="friends-leaderboard-list"></ol>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
